@@ -1,8 +1,3 @@
-# Flags
-default['grr']['fleetspeak']['registered'] = false
-default['grr']['adminui']['registered'] = false
-default['grr']['frontend']['registered'] = false
-
 # -----------------------------------------------------------------------
 # Fleetspeak
 # -----------------------------------------------------------------------
