@@ -53,14 +53,6 @@ action :remove do
   delete_grr_databags
 end
 
-action :register do
-  register_in_consul
-end
-
-action :deregister do
-  deregister_from_consul
-end
-
 private
 
 # ----------------------------------------------------------------
@@ -706,76 +698,4 @@ end
 def delete_grr_databags
   delete_databag_item('certs', 'grr_conf')
   delete_databag_item('passwords', 'db_grr')
-end
-
-# --- Consul ------------------------------------------------------------
-
-def grr_consul_services
-  adminui_port = new_resource.adminui_port
-  frontend_port = new_resource.frontend_port
-  fleetspeak_port = new_resource.fleetspeak_port
-
-  [
-    {
-      key: 'adminui',
-      id: "grr-adminui-#{node['hostname']}",
-      name: 'grr-adminui',
-      port: adminui_port,
-    },
-    {
-      key: 'frontend',
-      id: "grr-frontend-#{node['hostname']}",
-      name: 'grr-frontend',
-      port: frontend_port,
-    },
-    {
-      key: 'fleetspeak',
-      id: "grr-fleetspeak-#{node['hostname']}",
-      name: 'grr-fleetspeak',
-      port: fleetspeak_port,
-    },
-  ]
-end
-
-def register_in_consul
-  begin
-    grr_consul_services.each do |svc|
-      next if node['grr'][svc[:key]]['registered']
-
-      query = {}
-      query['ID'] = svc[:id]
-      query['Name'] = svc[:name]
-      query['Address'] = node['ipaddress']
-      query['Port'] = svc[:port]
-      json_query = Chef::JSONCompat.to_json(query)
-
-      execute "Register #{svc[:name]} in consul" do
-        command "curl -X PUT http://localhost:8500/v1/agent/service/register -d '#{json_query}' &>/dev/null"
-        action :nothing
-      end.run_action(:run)
-
-      node.default['grr'][svc[:key]]['registered'] = true
-      Chef::Log.info("#{svc[:name]} service has been registered to consul")
-    end
-  rescue => e
-    Chef::Log.error(e.message)
-  end
-end
-
-def deregister_from_consul
-  begin
-    grr_consul_services.each do |svc|
-      next unless node['grr'][svc[:key]]['registered']
-
-      execute "Deregister #{svc[:name]} in consul" do
-        command "curl -X PUT http://localhost:8500/v1/agent/service/deregister/#{svc[:id]} &>/dev/null"
-        action :nothing
-      end.run_action(:run)
-
-      node.default['grr'][svc[:key]]['registered'] = false
-      Chef::Log.info("#{svc[:name]} service has been deregistered from consul")
-    end
-  rescue => e
-    Chef::Log.error(e.message)
-  end
 end
