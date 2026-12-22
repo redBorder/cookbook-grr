@@ -1,5 +1,10 @@
 cookbook-grr CHANGELOG
 ===============
+
+## 0.3.0
+
+  - manegron
+    - [bc1ffa2] Clean error on drop_databases function
 ## 0.2.0
 
   - rb-aguzman
