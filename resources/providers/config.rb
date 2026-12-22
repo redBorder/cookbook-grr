@@ -675,6 +675,10 @@ def stop_services
 end
 
 def drop_databases
+  # Nothing to drop without a running mariadb (GRR never enabled or already removed):
+  # skip the knife read of passwords/db_grr, which runs on every chef run otherwise
+  return unless shell_out('systemctl is-active --quiet mariadb').exitstatus.zero?
+
   # Names of the DB users: from the data bag if it exists (it is NOT created here: we are
   # removing), otherwise the defaults used by generate_grr_passwords.
   secrets = read_databag_item('passwords', 'db_grr') || {}
