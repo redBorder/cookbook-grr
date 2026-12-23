@@ -1,6 +1,15 @@
 cookbook-grr CHANGELOG
 ===============
 
+## 1.0.0
+
+  - Miguel Negrón
+    - [e7823a6] Merge pull request #8 from redBorder/improvement/#27292_remove_consul
+  - manegron
+    - [e7823a6] Merge pull request #8 from redBorder/improvement/#27292_remove_consul
+    - [bb08e8e] Merge branch 'development' into improvement/#27292_remove_consul
+    - [48cd9aa] Remove consul dependencies
+
 ## 0.3.0
 
   - manegron
