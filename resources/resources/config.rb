@@ -3,7 +3,7 @@
 
 unified_mode true
 
-actions :add, :remove, :register, :deregister
+actions :add, :remove
 default_action :add
 
 # --- MariaDB -----------------------------------------------------------
