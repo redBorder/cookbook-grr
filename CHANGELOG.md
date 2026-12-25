@@ -1,6 +1,14 @@
 cookbook-grr CHANGELOG
 ===============
 
+## 1.0.2
+
+  - Miguel Negrón
+    - [823724d] Merge pull request #10 from redBorder/bugfix/databag_item_present_public
+  - manegron
+    - [823724d] Merge pull request #10 from redBorder/bugfix/databag_item_present_public
+    - [d3b154e] Make databag_item_present? public so the only_if guards can call it
+
 ## 1.0.1
 
   - Miguel Negrón
