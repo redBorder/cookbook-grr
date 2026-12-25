@@ -132,17 +132,6 @@ def delete_databag_item(bag, id)
   end
 end
 
-# True unless the Chef server says the item does not exist (404): with any other error the
-# delete is tried, as before
-def databag_item_present?(bag, id)
-  Chef::DataBagItem.load(bag, id) # rubocop:disable Chef/Modernize/DatabagHelpers
-  true
-rescue Net::HTTPClientException => e
-  e.response&.code != '404'
-rescue StandardError
-  true
-end
-
 # ---- certs/grr_conf -------------------------------------------------------
 
 def grr_certs
