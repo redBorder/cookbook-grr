@@ -125,9 +125,22 @@ def delete_databag_item(bag, id)
 
   execute "delete_data_bag_item_#{bag}_#{id}" do
     command "knife data bag delete #{bag} #{id} -y"
-    only_if "knife data bag show #{bag} #{id} >/dev/null 2>&1"
+    # Checked with the Chef API of this run: knife takes some 2 s just to start, and this runs
+    # in every chef-client run of a node without GRR
+    only_if { databag_item_present?(bag, id) }
     ignore_failure true
   end
+end
+
+# True unless the Chef server says the item does not exist (404): with any other error the
+# delete is tried, as before
+def databag_item_present?(bag, id)
+  Chef::DataBagItem.load(bag, id) # rubocop:disable Chef/Modernize/DatabagHelpers
+  true
+rescue Net::HTTPClientException => e
+  e.response&.code != '404'
+rescue StandardError
+  true
 end
 
 # ---- certs/grr_conf -------------------------------------------------------

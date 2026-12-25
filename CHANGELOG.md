@@ -1,6 +1,14 @@
 cookbook-grr CHANGELOG
 ===============
 
+## 1.0.1
+
+  - Miguel Negrón
+    - [135c417] Merge pull request #9 from redBorder/improvement/faster_chef_guards
+  - manegron
+    - [135c417] Merge pull request #9 from redBorder/improvement/faster_chef_guards
+    - [f42222b] Check the GRR data bag items with the Chef API before deleting them
+
 ## 1.0.0
 
   - Miguel Negrón
