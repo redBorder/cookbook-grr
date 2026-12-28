@@ -1,6 +1,13 @@
 cookbook-grr CHANGELOG
 ===============
 
+## 1.0.3
+
+  - Miguel Negrón
+    - [1e17203] Merge pull request #11 from redBorder/feature/sbom
+  - manegron
+    - [1e17203] Generate the SBOM and the vulnerability report of each release
+
 ## 1.0.2
 
   - Miguel Negrón
