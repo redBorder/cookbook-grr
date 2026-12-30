@@ -1,6 +1,13 @@
 cookbook-grr CHANGELOG
 ===============
 
+## 1.0.6
+
+  - Miguel Negrón
+    - [f44ca26] Merge pull request #17 from redBorder/improvement/#28026_cookbook_sbom_deps
+  - manegron
+    - [c065262] Add the cookbook dependencies and the installed packages to the SBOM
+
 ## 1.0.5
 
   - Miguel Negrón
