@@ -1,6 +1,13 @@
 cookbook-grr CHANGELOG
 ===============
 
+## 1.0.5
+
+  - Miguel Negrón
+    - [09fd572] Merge pull request #16 from redBorder/improvement/#28023_actions_node24
+  - manegron
+    - [c1d9e56] Update the pinned actions to their Node 24 versions
+
 ## 1.0.4
 
   - Miguel Negrón

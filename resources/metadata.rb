@@ -3,6 +3,6 @@ maintainer       'Eneo Tecnología S.L.'
 maintainer_email 'git@redborder.com'
 license          'AGPL-3.0'
 description      'Installs/Configures cookbook-grr'
-version          '1.0.4'
+version          '1.0.5'
 
 unified_mode true
