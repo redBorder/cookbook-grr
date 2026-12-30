@@ -1,6 +1,13 @@
 cookbook-grr CHANGELOG
 ===============
 
+## 1.0.4
+
+  - Miguel Negrón
+    - [2bad0b8] Merge pull request #12 from redBorder/improvement/#27985_pin_ci_tools
+  - manegron
+    - [45449e1] Pin the CI tools and restrict the workflow token
+
 ## 1.0.3
 
   - Miguel Negrón
